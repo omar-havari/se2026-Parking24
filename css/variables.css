@@ -1,0 +1,48 @@
+/* ── CSS custom properties and global reset ────────────────────────────── */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Primary blue */
+  --blue:    #2563eb;
+  --blue-lt: #eff6ff;
+  --blue-bd: #bfdbfe;
+
+  /* Neutral palette */
+  --navy:   #0f172a;
+  --bg:     #f1f5f9;
+  --white:  #ffffff;
+  --border: #e2e8f0;
+  --text:   #1e293b;
+  --muted:  #64748b;
+
+  /* Status colors (free / occupied / reserved) */
+  --green:    #16a34a;
+  --green-lt: #f0fdf4;
+  --green-bd: #86efac;
+
+  --red:      #dc2626;
+  --red-lt:   #fee2e2;
+  --red-bd:   #fca5a5;
+
+  --yellow:   #d97706;
+  --yellow-lt:#fef9c3;
+  --yellow-bd:#fde047;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  min-height: 100vh;
+}

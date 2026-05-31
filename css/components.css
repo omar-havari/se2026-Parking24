@@ -1,0 +1,185 @@
+/* ── Reusable UI components: cards, stat cards, buttons, badges, forms, modals ── */
+
+/* Base card */
+.card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 10px; padding: 20px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+}
+
+/* Stat card — left border color indicates the status type */
+.stat-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--border);
+  border-radius: 10px; padding: 14px 18px;
+}
+.stat-card.s-free  { border-left-color: var(--green); }
+.stat-card.s-occ   { border-left-color: var(--red); }
+.stat-card.s-res   { border-left-color: var(--yellow); }
+.stat-card.s-total { border-left-color: var(--blue); }
+
+.stat-label {
+  font-size: 11px; color: var(--muted);
+  text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px;
+}
+.stat-value { font-size: 26px; font-weight: 700; line-height: 1; }
+.stat-sub   { font-size: 12px; color: var(--muted); margin-top: 3px; }
+
+.stat-card.s-free  .stat-value { color: var(--green); }
+.stat-card.s-occ   .stat-value { color: var(--red); }
+.stat-card.s-res   .stat-value { color: var(--yellow); }
+.stat-card.s-total .stat-value { color: var(--blue); }
+
+
+/* ── Buttons ────────────────────────────────────────────── */
+
+.btn-primary {
+  background: var(--blue); color: #fff;
+  border: none; border-radius: 7px;
+  padding: 9px 18px; font-size: 14px; font-weight: 500;
+  font-family: 'Inter', sans-serif;
+  cursor: pointer; transition: background 0.15s;
+}
+.btn-primary:hover { background: #1d4ed8; }
+
+.btn-secondary {
+  background: var(--white); color: var(--text);
+  border: 1px solid var(--border); border-radius: 7px;
+  padding: 9px 18px; font-size: 14px; font-weight: 500;
+  font-family: 'Inter', sans-serif;
+  cursor: pointer; transition: background 0.15s;
+}
+.btn-secondary:hover { background: var(--bg); }
+
+
+/* ── Badges ─────────────────────────────────────────────── */
+
+.badge {
+  font-size: 12px; padding: 3px 10px; border-radius: 20px;
+  background: var(--blue-lt); color: var(--blue);
+  border: 1px solid var(--blue-bd); font-weight: 500;
+}
+.badge-green {
+  background: var(--green-lt); color: var(--green);
+  border-color: var(--green-bd);
+}
+
+
+/* ── Form elements ──────────────────────────────────────── */
+
+.form-group {
+  display: flex; flex-direction: column; gap: 4px;
+}
+.form-group label {
+  font-size: 13px; font-weight: 500; color: var(--text);
+}
+
+.form-input {
+  background: var(--white);
+  border: 1px solid var(--border); border-radius: 7px;
+  padding: 9px 12px; color: var(--text);
+  font-size: 14px; font-family: 'Inter', sans-serif;
+  outline: none; width: 100%;
+  transition: border-color 0.15s;
+}
+.form-input:focus       { border-color: var(--blue); }
+.form-input::placeholder { color: var(--muted); }
+
+.form-error {
+  color: var(--red); font-size: 13px;
+  margin-top: 8px; display: none;
+}
+
+
+/* ── Modal overlay + box ────────────────────────────────── */
+
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(15,23,42,0.45);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 1000;
+}
+
+.modal-box {
+  background: var(--white); border-radius: 12px;
+  padding: 28px; width: 380px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.18);
+}
+.modal-title { font-size: 17px; font-weight: 700; margin-bottom: 4px; }
+.modal-sub   { font-size: 13px; color: var(--muted); margin-bottom: 20px; }
+
+.form-stack { display: flex; flex-direction: column; gap: 12px; }
+
+.modal-actions {
+  display: flex; gap: 10px; margin-top: 20px;
+}
+.modal-actions > * { flex: 1; text-align: center; }
+
+@media (max-width: 480px) {
+  .modal-box { width: calc(100% - 32px); }
+}
+
+
+/* ── Toggle button group (duration & payment selectors) ─── */
+
+.toggle-group {
+  display: flex; gap: 8px;
+}
+
+.toggle-btn {
+  flex: 1; padding: 10px 8px; text-align: center;
+  border: 1px solid var(--border); border-radius: 8px;
+  background: var(--white); cursor: pointer;
+  font-size: 14px; font-weight: 500; color: var(--muted);
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+}
+.toggle-btn:hover { border-color: var(--blue-bd); color: var(--text); }
+
+.toggle-btn.active {
+  border-color: var(--blue);
+  background: var(--blue-lt);
+  color: var(--blue);
+}
+
+/* Text inside duration buttons */
+.tb-main { font-size: 14px; font-weight: 600; }
+.tb-sub  { font-size: 12px; opacity: 0.8; }
+
+/* Cash info note */
+.pay-note {
+  background: var(--bg); border: 1px solid var(--border);
+  border-radius: 8px; padding: 10px 14px;
+  font-size: 13px; color: var(--muted);
+}
+.pay-note strong { color: var(--text); }
+
+/* PayPal not-connected placeholder */
+.paypal-placeholder {
+  background: var(--bg); border: 1px dashed var(--border);
+  border-radius: 8px; padding: 14px;
+  font-size: 13px; color: var(--muted);
+  text-align: center; line-height: 1.6;
+}
+
+/* Checkbox label */
+.check-label {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--muted); cursor: pointer;
+  margin-top: 4px;
+}
+
+/* PayPal button link */
+.btn-paypal {
+  display: block; width: 100%;
+  background: #0070ba; color: #fff;
+  border: none; border-radius: 7px;
+  padding: 11px 18px; font-size: 14px; font-weight: 600;
+  font-family: 'Inter', sans-serif;
+  text-align: center; text-decoration: none;
+  cursor: pointer; transition: background 0.15s;
+}
+.btn-paypal:hover { background: #005ea6; }
+

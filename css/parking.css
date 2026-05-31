@@ -1,0 +1,135 @@
+/* ── Parking lot grid, space cells, detail popup, activity feed ─────────── */
+
+/* Wrapper card that contains the legend and the grid */
+.lot-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 10px; padding: 22px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+}
+
+/* Color key shown above the grid */
+.lot-legend {
+  display: flex; gap: 16px; margin-bottom: 18px; flex-wrap: wrap;
+}
+.legend-item {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 13px; color: var(--muted);
+}
+.legend-dot { width: 10px; height: 10px; border-radius: 3px; }
+.ld-free { background: var(--green); }
+.ld-occ  { background: var(--red); }
+.ld-res  { background: var(--yellow); }
+
+
+/* ── Grid of space cells ────────────────────────────────── */
+
+.parking-grid {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 6px;
+}
+
+.space {
+  aspect-ratio: 3/4; border-radius: 5px;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  cursor: pointer; user-select: none;
+  border: 1px solid transparent;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+.space:hover {
+  transform: scale(1.07);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.space .snum  { font-size: 10px; font-weight: 700; }
+.space .stype { font-size: 9px; opacity: 0.75; margin-top: 1px; }
+
+/* Color states */
+.space.free {
+  background: var(--green-lt);
+  border-color: var(--green-bd);
+  color: #15803d;
+}
+.space.occupied {
+  background: var(--red-lt);
+  border-color: var(--red-bd);
+  color: #b91c1c;
+}
+.space.reserved {
+  background: var(--yellow-lt);
+  border-color: var(--yellow-bd);
+  color: #92400e;
+}
+
+/* Highlighted when clicked */
+.space.selected {
+  border-color: var(--blue) !important;
+  box-shadow: 0 0 0 2px rgba(37,99,235,0.25) !important;
+}
+
+/* Row label between groups of 10 spaces */
+.aisle {
+  grid-column: 1 / -1; height: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; color: var(--muted);
+  text-transform: uppercase; letter-spacing: 2px;
+}
+
+
+/* ── Space detail popup ─────────────────────────────────── */
+
+.space-popup {
+  display: none;
+  position: fixed; z-index: 200;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 10px; padding: 14px 16px;
+  min-width: 165px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+  font-size: 13px;
+}
+.space-popup.show { display: block; }
+
+.sp-title {
+  font-weight: 700; font-size: 14px;
+  margin-bottom: 8px; color: var(--text);
+}
+.sp-row {
+  display: flex; justify-content: space-between; gap: 14px;
+  margin-top: 4px; color: var(--muted);
+}
+.sp-row span:last-child { color: var(--text); font-weight: 500; }
+.sp-actions { margin-top: 12px; }
+
+
+/* ── Activity feed ──────────────────────────────────────── */
+
+.activity-list {
+  list-style: none;
+  display: flex; flex-direction: column; gap: 8px;
+}
+
+.activity-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 12px; border-radius: 8px;
+  background: var(--bg); font-size: 13px;
+}
+.act-placeholder { color: var(--muted); justify-content: center; }
+
+.act-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.act-in  { background: var(--green); }
+.act-out { background: var(--red); }
+.act-res { background: var(--yellow); }
+
+.act-text { flex: 1; }
+.act-text strong { font-weight: 600; color: var(--text); }
+.act-time { font-size: 11px; color: var(--muted); flex-shrink: 0; }
+
+
+/* ── Responsive ─────────────────────────────────────────── */
+
+@media (max-width: 768px) {
+  .parking-grid { grid-template-columns: repeat(5, 1fr); }
+}
