@@ -1,7 +1,19 @@
 # ParkHub — Parking Management System
 
-**Team:** Eneo Tahiri, Euron Ndreaj, Joan Ziu, Omar Havari
-**Subject:** Web Programming (Programim Web)
+| Element | Detail |
+|---|---|
+| **Project** | ParkHub — Parking Management System |
+| **Repository** | se2026-Parking24 |
+| **Stack** | HTML + CSS + JavaScript \| PHP \| MySQL |
+| **Subject** | Web Programming (Programim Web) — se2026 |
+| **Deployment** | XAMPP (local) |
+
+| Member | Role | GitHub | Focus |
+|---|---|---|---|
+| Euron Ndreaj | Frontend Lead | [@euronndreaj-tech](https://github.com/euronndreaj-tech) | Frontend structure & styling |
+| Eneo Tahiri | Integrations | [@Halo77798](https://github.com/Halo77798) | Backend integrations (PayPal + AI) |
+| Joan Ziu | Backend Lead | [@JoanZiu](https://github.com/JoanZiu) | Database & core API |
+| Omar Havari | Team Lead | [@omar-havari](https://github.com/omar-havari) | Frontend JS logic & DevOps |
 
 ---
 
